@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>タップゲーム</title>
+<style>
+  body {
+    text-align: center;
+    font-family: sans-serif;
+    background: #eef;
+  }
+  #enemy {
+    width: 200px;
+    height: 200px;
+    background: green;
+    border-radius: 50%;
+    margin: 30px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h2 id="level">Lv.1</h2>
+<p id="hp">HP: 100 / 100</p>
+
+<div id="enemy">敵</div>
+
+<p id="exp">EXP: 0</p>
+
+<script>
+let hp = 100;
+let maxHp = 100;
+let level = 1;
+let exp = 0;
+
+const enemy = document.getElementById("enemy");
+
+enemy.onclick = () => {
+  const damage = Math.floor(Math.random() * 10) + 5;
+  hp -= damage;
+
+  if (hp <= 0) {
+    exp += 10;
+
+    if (exp >= 50) {
+      level++;
+      exp = 0;
+    }
+
+    maxHp += 20;
+    hp = maxHp;
+  }
+
+  update();
+};
+
+function update() {
+  document.getElementById("hp").textContent = `HP: ${hp} / ${maxHp}`;
+  document.getElementById("level").textContent = `Lv.${level}`;
+  document.getElementById("exp").textContent = `EXP: ${exp}`;
+}
+
+update();
+</script>
+
+</body>
+</html>
